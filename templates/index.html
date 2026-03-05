@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Test Case Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤖 AI Test Case Generator</h1>
+                <p>Generate intelligent test cases powered by AI</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2>📝 Generate Test Cases</h2>
+                    <button id="loadExample" class="btn-secondary">📚 Load Example</button>
+                </div>
+
+                <form id="generateForm" class="form">
+                    <!-- Requirement Input -->
+                    <div class="form-group">
+                        <label for="requirement">Test Requirement *</label>
+                        <textarea id="requirement" name="requirement" 
+                                  placeholder="Describe what you want to test... (e.g., 'Create test cases for email validation function that validates email format, handles None values, etc.')"
+                                  required></textarea>
+                        <small>What functionality needs to be tested?</small>
+                    </div>
+
+                    <!-- Code Snippet Input -->
+                    <div class="form-group">
+                        <label for="codeSnippet">Code Snippet (Optional)</label>
+                        <textarea id="codeSnippet" name="code_snippet" 
+                                  placeholder="Paste your code here (optional)..."></textarea>
+                        <small>The code you want to test</small>
+                    </div>
+
+                    <!-- Context Input -->
+                    <div class="form-group">
+                        <label for="context">Context (Optional)</label>
+                        <input type="text" id="context" name="context" 
+                               placeholder="e.g., 'Python function testing', 'REST API validation'">
+                        <small>Any additional context for better test generation</small>
+                    </div>
+
+                    <!-- Framework Selection -->
+                    <div class="form-group">
+                        <label for="framework">Test Framework</label>
+                        <select id="framework" name="framework">
+                            <option value="pytest">Pytest (Python)</option>
+                            <option value="unittest">Unittest (Python)</option>
+                            <option value="behave">Behave/Gherkin</option>
+                            <option value="jest">Jest (JavaScript)</option>
+                        </select>
+                        <small>Choose your preferred test framework</small>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            ✨ Generate Test Cases
+                        </button>
+                        <button type="reset" class="btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>🧪 Generated Test Cases</h2>
+                    <div class="results-actions">
+                        <button id="exportCodeBtn" class="btn-secondary">📥 Export Code</button>
+                        <button id="copyJsonBtn" class="btn-secondary">📋 Copy JSON</button>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating test cases... This may take 30-60 seconds</p>
+                </div>
+
+                <!-- Results Content -->
+                <div id="resultsContent">
+                    <!-- Test Cases List -->
+                    <div class="test-cases-list" id="testCasesList"></div>
+
+                    <!-- Generated Code -->
+                    <div class="generated-code" id="generatedCodeSection" style="display: none;">
+                        <h3>Generated Test Code</h3>
+                        <div class="code-container">
+                            <pre><code id="generatedCode"></code></pre>
+                        </div>
+                        <button id="copyCodeBtn" class="btn-secondary">📋 Copy Code</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <h2>ℹ️ How It Works</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>1️⃣ Input Requirement</h3>
+                        <p>Describe what you want to test</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>2️⃣ AI Analysis</h3>
+                        <p>Our AI analyzes and creates test strategy</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>3️⃣ Generate Cases</h3>
+                        <p>Test cases are automatically generated</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>4️⃣ Export & Use</h3>
+                        <p>Export to your preferred test framework</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ using LangGraph, Google Gemini, and Chroma</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

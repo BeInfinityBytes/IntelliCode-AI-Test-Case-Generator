@@ -1,0 +1,8 @@
+langgraph
+langchain
+google-generativeai
+chromadb
+pydantic
+python-dotenv
+flask
+flask-cors
